@@ -2,7 +2,9 @@ import { Division, DivisionData } from "./Division.js";
 import { Fieldset, FieldsetData } from "./Fieldset.js";
 import { TMErrors } from "./utils/TMErrors.js";
 import { Team } from "./Team.js";
-import { createHmac } from "node:crypto";
+import { hmac } from "@noble/hashes/hmac.js";
+import { sha256 } from "@noble/hashes/sha2.js";
+import { bytesToHex } from "@noble/hashes/utils.js";
 import type { HeadersInit } from "undici-types";
 
 export type RemoteAuthorizationArgs = {
@@ -18,11 +20,11 @@ export type ManualAuthorizationConfig = {
 
 export type AuthorizationArgs =
     | {
-          authorization: RemoteAuthorizationArgs;
-      }
+        authorization: RemoteAuthorizationArgs;
+    }
     | {
-          manualAuthorization: ManualAuthorizationConfig;
-      };
+        manualAuthorization: ManualAuthorizationConfig;
+    };
 
 export type ClientArgs = {
     address: string;
@@ -42,40 +44,40 @@ export type BearerToken = {
 
 export type BearerResult =
     | {
-          success: true;
-          token: BearerToken;
-      }
+        success: true;
+        token: BearerToken;
+    }
     | {
-          success: false;
-          error:
-              | TMErrors.CredentialsError
-              | TMErrors.CredentialsExpired
-              | TMErrors.CredentialsInvalid;
-          error_details?: unknown;
-      };
+        success: false;
+        error:
+        | TMErrors.CredentialsError
+        | TMErrors.CredentialsExpired
+        | TMErrors.CredentialsInvalid;
+        error_details?: unknown;
+    };
 
 export type ConnectionResult =
     | {
-          success: true;
-      }
+        success: true;
+    }
     | {
-          success: false;
-          origin: "bearer" | "connection";
-          error: TMErrors;
-          error_details?: unknown;
-      };
+        success: false;
+        origin: "bearer" | "connection";
+        error: TMErrors;
+        error_details?: unknown;
+    };
 
 export type APIResult<T> =
     | {
-          success: true;
-          data: T;
-          cached: boolean;
-      }
+        success: true;
+        data: T;
+        cached: boolean;
+    }
     | {
-          success: false;
-          error: TMErrors;
-          error_details?: unknown;
-      };
+        success: false;
+        error: TMErrors;
+        error_details?: unknown;
+    };
 
 export type SkillsRanking = {
     rank: number;
@@ -352,9 +354,9 @@ export class Client {
 
         stringToSign += "\n";
 
-        const signature = createHmac("sha256", this.connectionArgs.clientAPIKey)
-            .update(stringToSign)
-            .digest("hex");
+        const enc = new TextEncoder();
+        const signature =
+            bytesToHex(hmac(sha256, enc.encode(this.connectionArgs.clientAPIKey), enc.encode(stringToSign)));
 
         const headers = new Headers(init);
 
