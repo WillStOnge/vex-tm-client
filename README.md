@@ -170,7 +170,8 @@ process.on("exit", () => {
 
 ## Use In the Browser
 
-This library is primarily designed for use in Node.js. However, it is designed to work in the browser using alternative libraries.
+This library is was primarily designed for use in Node.js.
+However, I have rewritten portions of this library that depended on built-in Node.js modules so it will work in browser and webviews (e.g. Tauri) without running into CORS problems.
 
 ## Disclaimer
 
