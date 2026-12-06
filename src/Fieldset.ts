@@ -1,8 +1,8 @@
 import type { APIResult, Client } from './Client.js';
 import { TMErrors } from './utils/TMErrors.js';
 import { MatchTuple } from './Match.js';
-import { WebSocket } from 'ws';
 import { TypedEmitter } from './utils/TypedEmitter.js';
+import { defaultSocketFactory, TMSocket } from './utils/TMSocket.js';
 
 export type Field = {
     id: number;
@@ -171,7 +171,7 @@ export class Fieldset
     id: number;
     name: string;
     client: Client;
-    websocket: WebSocket | null = null;
+    websocket: TMSocket | null = null;
 
     events: EventTarget = new EventTarget();
 
@@ -303,74 +303,46 @@ export class Fieldset
      * Connects to the fieldset
      * @returns API result, success is true if the connection was successful, false if there was an error
      **/
-    async connect(): Promise<APIResult<WebSocket>> {
+    async connect(): Promise<APIResult<TMSocket>> {
         const url = new URL(
             `/api/fieldsets/${this.id}`,
             this.client.connectionArgs.address
         );
-        url.protocol = 'ws';
+        url.protocol = url.protocol === 'https:' ? 'wss' : 'ws';
 
         const result = await this.client.ensureBearer();
-        if (!result.success) {
-            return {
-                success: false,
-                error: result.error,
-            };
-        }
+        if (!result.success) return { success: false, error: result.error };
 
+        let socket: TMSocket;
         try {
-            const authHeaders = this.client.getAuthorizationHeaders(url);
-
-            let headers: Record<string, string> = {};
-            authHeaders.forEach((value, key) => (headers[key] = value));
-
-            const socket = new WebSocket(url, { headers });
-
-            return new Promise((resolve) => {
-                socket.addEventListener('open', () => {
-                    this.websocket = socket;
-                    resolve({
-                        success: true,
-                        data: socket,
-                        cached: false,
-                    });
-                });
-
-                socket.addEventListener('error', (e) => {
-                    resolve({
-                        success: false,
-                        error: TMErrors.WebSocketError,
-                        error_details: e,
-                    });
-                });
-
-                socket.addEventListener('message', (event) => {
-                    let dataStr: string;
-                    if (typeof event.data === 'string') {
-                        dataStr = event.data;
-                    } else if (Buffer.isBuffer(event.data)) {
-                        dataStr = event.data.toString('utf8');
-                    } else if (event.data instanceof ArrayBuffer) {
-                        dataStr = new TextDecoder().decode(event.data);
-                    } else {
-                        // Handle Buffer[] case
-                        dataStr = Buffer.concat(
-                            event.data as Buffer[]
-                        ).toString('utf8');
-                    }
-                    const data = JSON.parse(dataStr) as FieldsetEvent;
-                    this.updateState(data);
-                    this.emit(data.type, data as never);
-                    this.emit('message', data);
-                });
-            });
+            const headers: Record<string, string> = {};
+            this.client
+                .getAuthorizationHeaders(url)
+                .forEach((v, k) => (headers[k] = v));
+            const factory =
+                this.client.connectionArgs.socketFactory ??
+                defaultSocketFactory;
+            socket = await factory(url.toString(), headers);
         } catch (e) {
             return {
                 success: false,
-                error: TMErrors.WebSocketInvalidURL,
+                error: TMErrors.WebSocketError,
                 error_details: e,
             };
         }
+
+        this.websocket = socket;
+        socket.onMessage((text) => {
+            const data = JSON.parse(text) as FieldsetEvent;
+            this.updateState(data);
+            this.emit(data.type, data as never);
+            this.emit('message', data);
+        });
+        socket.onClose(() => {
+            this.websocket = null;
+        });
+
+        return { success: true, data: socket, cached: false };
     }
 
     /**

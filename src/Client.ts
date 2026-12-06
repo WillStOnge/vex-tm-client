@@ -5,6 +5,7 @@ import { Team } from './Team.js';
 import { hmac } from '@noble/hashes/hmac.js';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex } from '@noble/hashes/utils.js';
+import { SocketFactory } from './utils/TMSocket.js';
 
 export type RemoteAuthorizationArgs = {
     client_id: string;
@@ -35,6 +36,8 @@ export type ClientArgs = {
     bearerMargin?: number;
 
     fetch?: typeof globalThis.fetch;
+
+    socketFactory?: SocketFactory;
 } & AuthorizationArgs;
 
 export type BearerToken = {
