@@ -5,7 +5,6 @@ import { Team } from "./Team.js";
 import { hmac } from "@noble/hashes/hmac.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import type { HeadersInit } from "undici-types";
 
 export type RemoteAuthorizationArgs = {
     client_id: string;
@@ -34,6 +33,8 @@ export type ClientArgs = {
 
     // If set, will refetch the bearer token when this many ms are left before expiration
     bearerMargin?: number;
+
+    fetch?: typeof globalThis.fetch;
 } & AuthorizationArgs;
 
 export type BearerToken = {
@@ -105,12 +106,16 @@ export class Client {
     public bearerToken: BearerToken | null = null;
     public bearerExpiration: number | null = null;
 
+    private fetch: typeof globalThis.fetch;
+
     /**
      * Constructs a client connection to tournament manager
      * @param connectionArgs Connection Arguments
      **/
     constructor(args: ClientArgs) {
         this.connectionArgs = args;
+
+        this.fetch = args.fetch ?? ((...a) => globalThis.fetch(...a));
     }
 
     static CONNECTION_STRING = "https://auth.vextm.dwabtech.com/oauth2/token";
@@ -133,7 +138,7 @@ export class Client {
             };
         }
 
-        const response = await fetch(Client.CONNECTION_STRING, {
+        const response = await this.fetch(Client.CONNECTION_STRING, {
             method: "POST",
             headers: {
                 "Content-Type":
@@ -446,7 +451,7 @@ export class Client {
                 headers.append("If-Modified-Since", lastModified);
             }
 
-            const response = await fetch(url, {
+            const response = await this.fetch(url, {
                 method: "GET",
                 headers,
             });
