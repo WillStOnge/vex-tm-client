@@ -1,8 +1,8 @@
 import type { APIResult, Client } from "./Client.js";
 import { TMErrors } from "./utils/TMErrors.js";
 import { MatchTuple } from "./Match.js";
-import EventEmitter from "node:events";
 import { WebSocket } from "ws";
+import { TypedEmitter } from "./utils/TypedEmitter.js";
 
 export type Field = {
     id: number;
@@ -164,22 +164,7 @@ export type FieldsetEvents = {
     message: (event: FieldsetEvent) => void;
 };
 
-export interface Fieldset {
-    on<U extends keyof FieldsetEvents>(
-        event: U,
-        listener: FieldsetEvents[U]
-    ): this;
-    once<U extends keyof FieldsetEvents>(
-        event: U,
-        listener: FieldsetEvents[U]
-    ): this;
-    off<U extends keyof FieldsetEvents>(
-        event: U,
-        listener: FieldsetEvents[U]
-    ): this;
-}
-
-export class Fieldset extends EventEmitter implements FieldsetData {
+export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetData {
     id: number;
     name: string;
     client: Client;
@@ -372,7 +357,7 @@ export class Fieldset extends EventEmitter implements FieldsetData {
                     }
                     const data = JSON.parse(dataStr) as FieldsetEvent;
                     this.updateState(data);
-                    this.emit(data.type, data);
+                    this.emit(data.type, data as never);
                     this.emit("message", data);
                 });
             });
