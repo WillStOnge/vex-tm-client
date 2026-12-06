@@ -7,7 +7,7 @@ function timeout(ms: number) {
 
 (async function () {
     const client = new Client({
-        address: "http://localhost",
+        address: authorization.address,
         authorization: {
             client_id: authorization.client_id,
             client_secret: authorization.client_secret,
