@@ -10,13 +10,16 @@
     },
     "scripts": {
         "build": "rimraf out && tsc && tsc -d",
-        "test": ""
+        "test": "",
+        "format": "prettier --write ./src",
+        "format:check": "prettier --check ./src"
     },
     "typings": "out/main.d.ts",
     "version": "1.7.0",
     "devDependencies": {
         "@types/node": "^24.0.13",
         "@types/ws": "^8.18.1",
+        "prettier": "^3.10.2",
         "rimraf": "^5.0.5",
         "typescript": "^5.3.0"
     },

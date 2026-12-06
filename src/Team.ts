@@ -1,8 +1,8 @@
 export enum AgeGroup {
-    HighSchool = "HIGH_SCHOOL",
-    MiddleSchool = "MIDDLE_SCHOOL",
-    ElementarySchool = "ELEMENTARY_SCHOOL",
-    College = "COLLEGE",
+    HighSchool = 'HIGH_SCHOOL',
+    MiddleSchool = 'MIDDLE_SCHOOL',
+    ElementarySchool = 'ELEMENTARY_SCHOOL',
+    College = 'COLLEGE',
 }
 
 export type Team = {

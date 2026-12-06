@@ -1,23 +1,23 @@
 export enum MatchState {
-    Unplayed = "UNPLAYED",
-    Scored = "SCORED",
+    Unplayed = 'UNPLAYED',
+    Scored = 'SCORED',
 }
 
 export enum MatchRound {
-    None = "NONE",
-    Practice = "PRACTICE",
-    Qualification = "QUAL",
-    Quarterfinal = "QF",
-    Semifinal = "SF",
-    Final = "F",
-    RoundOf16 = "R16",
-    RoundOf32 = "R32",
-    RoundOf64 = "R64",
-    RoundOf128 = "R128",
-    TopN = "TOP_N",
-    RoundRobin = "ROUND_ROBIN",
-    Skills = "SKILLS",
-    Timeout = "TIMEOUT",
+    None = 'NONE',
+    Practice = 'PRACTICE',
+    Qualification = 'QUAL',
+    Quarterfinal = 'QF',
+    Semifinal = 'SF',
+    Final = 'F',
+    RoundOf16 = 'R16',
+    RoundOf32 = 'R32',
+    RoundOf64 = 'R64',
+    RoundOf128 = 'R128',
+    TopN = 'TOP_N',
+    RoundRobin = 'ROUND_ROBIN',
+    Skills = 'SKILLS',
+    Timeout = 'TIMEOUT',
 }
 
 export type MatchAlliance = {

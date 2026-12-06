@@ -1,8 +1,8 @@
-import type { APIResult, Client } from "./Client.js";
-import { TMErrors } from "./utils/TMErrors.js";
-import { MatchTuple } from "./Match.js";
-import { WebSocket } from "ws";
-import { TypedEmitter } from "./utils/TypedEmitter.js";
+import type { APIResult, Client } from './Client.js';
+import { TMErrors } from './utils/TMErrors.js';
+import { MatchTuple } from './Match.js';
+import { WebSocket } from 'ws';
+import { TypedEmitter } from './utils/TypedEmitter.js';
 
 export type Field = {
     id: number;
@@ -16,46 +16,46 @@ export type FieldsetData = {
 
 // Events
 export type FieldsetEventFieldMatchAssigned = {
-    readonly type: "fieldMatchAssigned";
+    readonly type: 'fieldMatchAssigned';
     fieldID: number;
     match: MatchTuple;
 };
 
 export type FieldsetEventFieldActivated = {
-    readonly type: "fieldActivated";
+    readonly type: 'fieldActivated';
     fieldID: number;
 };
 
 export type FieldsetEventMatchStarted = {
-    readonly type: "matchStarted";
+    readonly type: 'matchStarted';
     fieldID: number;
 };
 
 export type FieldsetEventMatchStopped = {
-    readonly type: "matchStopped";
+    readonly type: 'matchStopped';
     fieldID: number;
 };
 
 export enum FieldsetAudienceDisplay {
-    Blank = "BLANK",
-    Logo = "LOGO",
-    Intro = "INTRO",
-    InMatch = "IN_MATCH",
-    SavedMatchResults = "RESULTS",
-    Schedule = "SCHEDULE",
-    Rankings = "RANKINGS",
-    SkillsRankings = "SC_RANKINGS",
-    AllianceSelection = "ALLIANCE_SELECTION",
-    ElimBracket = "BRACKET",
-    Slides = "AWARD",
-    Inspection = "INSPECTION",
+    Blank = 'BLANK',
+    Logo = 'LOGO',
+    Intro = 'INTRO',
+    InMatch = 'IN_MATCH',
+    SavedMatchResults = 'RESULTS',
+    Schedule = 'SCHEDULE',
+    Rankings = 'RANKINGS',
+    SkillsRankings = 'SC_RANKINGS',
+    AllianceSelection = 'ALLIANCE_SELECTION',
+    ElimBracket = 'BRACKET',
+    Slides = 'AWARD',
+    Inspection = 'INSPECTION',
 }
 
 export type FieldsetEventAudienceDisplayChanged = {
-    type: "audienceDisplayChanged";
+    type: 'audienceDisplayChanged';
     display: FieldsetAudienceDisplay;
 };
-export type FieldsetEventTypes = FieldsetEvent["type"];
+export type FieldsetEventTypes = FieldsetEvent['type'];
 
 export type FieldsetEvent =
     | FieldsetEventFieldMatchAssigned
@@ -66,31 +66,31 @@ export type FieldsetEvent =
 
 // Commands
 export type FieldsetCommandStartMatch = {
-    cmd: "start";
+    cmd: 'start';
     fieldID: number;
 };
 
 export type FieldsetCommandEndMatchEarly = {
-    cmd: "endEarly";
+    cmd: 'endEarly';
     fieldID: number;
 };
 
 export type FieldsetCommandAbortMatch = {
-    cmd: "abort";
+    cmd: 'abort';
     fieldID: number;
 };
 
 export type FieldsetCommandResetTimer = {
-    cmd: "reset";
+    cmd: 'reset';
     fieldID: number;
 };
 
 export type FieldsetCommandQueuePreviousMatch = {
-    cmd: "queuePrevMatch";
+    cmd: 'queuePrevMatch';
 };
 
 export type FieldsetCommandQueueNextMatch = {
-    cmd: "queueNextMatch";
+    cmd: 'queueNextMatch';
 };
 
 export enum FieldsetQueueSkillsType {
@@ -99,12 +99,12 @@ export enum FieldsetQueueSkillsType {
 }
 
 export type FieldsetCommandQueueSkills = {
-    cmd: "queueSkills";
+    cmd: 'queueSkills';
     skillsID: FieldsetQueueSkillsType;
 };
 
 export type FieldsetCommandSetAudienceDisplay = {
-    cmd: "setAudienceDisplay";
+    cmd: 'setAudienceDisplay';
     display: FieldsetAudienceDisplay;
 };
 
@@ -118,7 +118,7 @@ export type FieldsetCommand =
     | FieldsetCommandQueueSkills
     | FieldsetCommandSetAudienceDisplay;
 
-export type FieldsetCommandTypes = FieldsetCommand["cmd"];
+export type FieldsetCommandTypes = FieldsetCommand['cmd'];
 
 // Fieldset State
 export enum FieldsetActiveMatchType {
@@ -135,21 +135,21 @@ export enum FieldsetQueueState {
 
 export type FieldsetMatch =
     | {
-        type: FieldsetActiveMatchType.None;
-    }
+          type: FieldsetActiveMatchType.None;
+      }
     | {
-        type: FieldsetActiveMatchType.Timeout;
-        state: FieldsetQueueState;
-        fieldID: number;
-        active: boolean;
-    }
+          type: FieldsetActiveMatchType.Timeout;
+          state: FieldsetQueueState;
+          fieldID: number;
+          active: boolean;
+      }
     | {
-        type: FieldsetActiveMatchType.Match;
-        state: FieldsetQueueState;
-        match: MatchTuple;
-        fieldID: number;
-        active: boolean;
-    };
+          type: FieldsetActiveMatchType.Match;
+          state: FieldsetQueueState;
+          match: MatchTuple;
+          fieldID: number;
+          active: boolean;
+      };
 
 export type FieldsetState = {
     match: FieldsetMatch;
@@ -164,7 +164,10 @@ export type FieldsetEvents = {
     message: (event: FieldsetEvent) => void;
 };
 
-export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetData {
+export class Fieldset
+    extends TypedEmitter<FieldsetEvents>
+    implements FieldsetData
+{
     id: number;
     name: string;
     client: Client;
@@ -211,12 +214,12 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
      */
     updateState(event: FieldsetEvent) {
         switch (event.type) {
-            case "audienceDisplayChanged": {
+            case 'audienceDisplayChanged': {
                 this.state.audienceDisplay = event.display;
                 break;
             }
 
-            case "fieldMatchAssigned": {
+            case 'fieldMatchAssigned': {
                 const isNone =
                     Object.keys(event.match).length === 0 &&
                     Object.is(null, event.fieldID);
@@ -241,7 +244,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
                 break;
             }
 
-            case "fieldActivated": {
+            case 'fieldActivated': {
                 switch (this.state.match.type) {
                     case FieldsetActiveMatchType.None: {
                         this.state.match = {
@@ -262,7 +265,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
                 break;
             }
 
-            case "matchStarted": {
+            case 'matchStarted': {
                 switch (this.state.match.type) {
                     case FieldsetActiveMatchType.None: {
                         this.state.match = {
@@ -283,7 +286,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
                 break;
             }
 
-            case "matchStopped": {
+            case 'matchStopped': {
                 switch (this.state.match.type) {
                     case FieldsetActiveMatchType.Timeout:
                     case FieldsetActiveMatchType.Match: {
@@ -305,7 +308,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
             `/api/fieldsets/${this.id}`,
             this.client.connectionArgs.address
         );
-        url.protocol = "ws";
+        url.protocol = 'ws';
 
         const result = await this.client.ensureBearer();
         if (!result.success) {
@@ -324,7 +327,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
             const socket = new WebSocket(url, { headers });
 
             return new Promise((resolve) => {
-                socket.addEventListener("open", () => {
+                socket.addEventListener('open', () => {
                     this.websocket = socket;
                     resolve({
                         success: true,
@@ -333,7 +336,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
                     });
                 });
 
-                socket.addEventListener("error", (e) => {
+                socket.addEventListener('error', (e) => {
                     resolve({
                         success: false,
                         error: TMErrors.WebSocketError,
@@ -341,24 +344,24 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
                     });
                 });
 
-                socket.addEventListener("message", (event) => {
+                socket.addEventListener('message', (event) => {
                     let dataStr: string;
-                    if (typeof event.data === "string") {
+                    if (typeof event.data === 'string') {
                         dataStr = event.data;
                     } else if (Buffer.isBuffer(event.data)) {
-                        dataStr = event.data.toString("utf8");
+                        dataStr = event.data.toString('utf8');
                     } else if (event.data instanceof ArrayBuffer) {
                         dataStr = new TextDecoder().decode(event.data);
                     } else {
                         // Handle Buffer[] case
                         dataStr = Buffer.concat(
                             event.data as Buffer[]
-                        ).toString("utf8");
+                        ).toString('utf8');
                     }
                     const data = JSON.parse(dataStr) as FieldsetEvent;
                     this.updateState(data);
                     this.emit(data.type, data as never);
-                    this.emit("message", data);
+                    this.emit('message', data);
                 });
             });
         } catch (e) {
@@ -433,7 +436,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
      **/
     startMatch(fieldID: number): Promise<APIResult<void>> {
         return this.send({
-            cmd: "start",
+            cmd: 'start',
             fieldID,
         });
     }
@@ -445,7 +448,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
      **/
     endMatchEarly(fieldID: number): Promise<APIResult<void>> {
         return this.send({
-            cmd: "endEarly",
+            cmd: 'endEarly',
             fieldID,
         });
     }
@@ -457,7 +460,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
      **/
     abortMatch(fieldID: number): Promise<APIResult<void>> {
         return this.send({
-            cmd: "abort",
+            cmd: 'abort',
             fieldID,
         });
     }
@@ -469,7 +472,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
      **/
     resetTimer(fieldID: number): Promise<APIResult<void>> {
         return this.send({
-            cmd: "reset",
+            cmd: 'reset',
             fieldID,
         });
     }
@@ -480,7 +483,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
      **/
     queuePreviousMatch(): Promise<APIResult<void>> {
         return this.send({
-            cmd: "queuePrevMatch",
+            cmd: 'queuePrevMatch',
         });
     }
 
@@ -490,7 +493,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
      **/
     queueNextMatch(): Promise<APIResult<void>> {
         return this.send({
-            cmd: "queueNextMatch",
+            cmd: 'queueNextMatch',
         });
     }
 
@@ -501,7 +504,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
      **/
     queueSkills(skillsID: FieldsetQueueSkillsType): Promise<APIResult<void>> {
         return this.send({
-            cmd: "queueSkills",
+            cmd: 'queueSkills',
             skillsID,
         });
     }
@@ -515,7 +518,7 @@ export class Fieldset extends TypedEmitter<FieldsetEvents> implements FieldsetDa
         display: FieldsetAudienceDisplay
     ): Promise<APIResult<void>> {
         return this.send({
-            cmd: "setAudienceDisplay",
+            cmd: 'setAudienceDisplay',
             display,
         });
     }

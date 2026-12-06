@@ -1,15 +1,15 @@
-import { Division, DivisionData } from "./Division.js";
-import { Fieldset, FieldsetData } from "./Fieldset.js";
-import { TMErrors } from "./utils/TMErrors.js";
-import { Team } from "./Team.js";
-import { hmac } from "@noble/hashes/hmac.js";
-import { sha256 } from "@noble/hashes/sha2.js";
-import { bytesToHex } from "@noble/hashes/utils.js";
+import { Division, DivisionData } from './Division.js';
+import { Fieldset, FieldsetData } from './Fieldset.js';
+import { TMErrors } from './utils/TMErrors.js';
+import { Team } from './Team.js';
+import { hmac } from '@noble/hashes/hmac.js';
+import { sha256 } from '@noble/hashes/sha2.js';
+import { bytesToHex } from '@noble/hashes/utils.js';
 
 export type RemoteAuthorizationArgs = {
     client_id: string;
     client_secret: string;
-    grant_type: "client_credentials";
+    grant_type: 'client_credentials';
     expiration_date: number;
 };
 
@@ -19,11 +19,11 @@ export type ManualAuthorizationConfig = {
 
 export type AuthorizationArgs =
     | {
-        authorization: RemoteAuthorizationArgs;
-    }
+          authorization: RemoteAuthorizationArgs;
+      }
     | {
-        manualAuthorization: ManualAuthorizationConfig;
-    };
+          manualAuthorization: ManualAuthorizationConfig;
+      };
 
 export type ClientArgs = {
     address: string;
@@ -45,40 +45,40 @@ export type BearerToken = {
 
 export type BearerResult =
     | {
-        success: true;
-        token: BearerToken;
-    }
+          success: true;
+          token: BearerToken;
+      }
     | {
-        success: false;
-        error:
-        | TMErrors.CredentialsError
-        | TMErrors.CredentialsExpired
-        | TMErrors.CredentialsInvalid;
-        error_details?: unknown;
-    };
+          success: false;
+          error:
+              | TMErrors.CredentialsError
+              | TMErrors.CredentialsExpired
+              | TMErrors.CredentialsInvalid;
+          error_details?: unknown;
+      };
 
 export type ConnectionResult =
     | {
-        success: true;
-    }
+          success: true;
+      }
     | {
-        success: false;
-        origin: "bearer" | "connection";
-        error: TMErrors;
-        error_details?: unknown;
-    };
+          success: false;
+          origin: 'bearer' | 'connection';
+          error: TMErrors;
+          error_details?: unknown;
+      };
 
 export type APIResult<T> =
     | {
-        success: true;
-        data: T;
-        cached: boolean;
-    }
+          success: true;
+          data: T;
+          cached: boolean;
+      }
     | {
-        success: false;
-        error: TMErrors;
-        error_details?: unknown;
-    };
+          success: false;
+          error: TMErrors;
+          error_details?: unknown;
+      };
 
 export type SkillsRanking = {
     rank: number;
@@ -118,7 +118,7 @@ export class Client {
         this.fetch = args.fetch ?? ((...a) => globalThis.fetch(...a));
     }
 
-    static CONNECTION_STRING = "https://auth.vextm.dwabtech.com/oauth2/token";
+    static CONNECTION_STRING = 'https://auth.vextm.dwabtech.com/oauth2/token';
 
     /**
      * Obtains the bearer token from the DWAB authorization server. This bearer token is required to
@@ -127,7 +127,7 @@ export class Client {
      * @returns The bearer result, success is true if the token was obtained, false if there was an error
      **/
     async getBearer(): Promise<BearerResult> {
-        if ("manualAuthorization" in this.connectionArgs) {
+        if ('manualAuthorization' in this.connectionArgs) {
             return this.connectionArgs.manualAuthorization.getBearer();
         }
 
@@ -139,10 +139,10 @@ export class Client {
         }
 
         const response = await this.fetch(Client.CONNECTION_STRING, {
-            method: "POST",
+            method: 'POST',
             headers: {
-                "Content-Type":
-                    "application/x-www-form-urlencoded; charset=UTF-8",
+                'Content-Type':
+                    'application/x-www-form-urlencoded; charset=UTF-8',
             },
             body: new URLSearchParams({
                 client_id: this.connectionArgs.authorization.client_id,
@@ -156,7 +156,7 @@ export class Client {
             const { error } = result;
 
             switch (error) {
-                case "invalid_client":
+                case 'invalid_client':
                     return {
                         success: false,
                         error: TMErrors.CredentialsInvalid,
@@ -241,7 +241,7 @@ export class Client {
      * @returns The divisions, success is true if the divisions were obtained, false if there was an error
      **/
     async getDivisions(): Promise<APIResult<Division[]>> {
-        return this.get<{ divisions: DivisionData[] }>("/api/divisions").then(
+        return this.get<{ divisions: DivisionData[] }>('/api/divisions').then(
             (result) => {
                 if (!result.success) {
                     return result;
@@ -264,7 +264,7 @@ export class Client {
      * @returns The fieldsets, success is true if the fieldsets were obtained, false if there was an error
      **/
     async getFieldsets(): Promise<APIResult<Fieldset[]>> {
-        return this.get<{ fieldSets: FieldsetData[] }>("/api/fieldsets").then(
+        return this.get<{ fieldSets: FieldsetData[] }>('/api/fieldsets').then(
             (result) => {
                 if (!result.success) {
                     return result;
@@ -287,7 +287,7 @@ export class Client {
      * @returns The teams, success is true if the teams were obtained, false if there was an error
      **/
     async getTeams(): Promise<APIResult<Team[]>> {
-        return this.get<{ teams: Team[] }>("/api/teams").then((result) => {
+        return this.get<{ teams: Team[] }>('/api/teams').then((result) => {
             if (!result.success) {
                 return result;
             }
@@ -305,7 +305,7 @@ export class Client {
      **/
     async getSkills(): Promise<APIResult<SkillsRanking[]>> {
         return this.get<{ skillsRankings: SkillsRanking[] }>(
-            "/api/skills"
+            '/api/skills'
         ).then((result) => {
             if (!result.success) {
                 return result;
@@ -322,7 +322,7 @@ export class Client {
      * @returns The event info, success is true if the info was obtained, false if there was an error
      **/
     async getEventInfo(): Promise<APIResult<EventInfo>> {
-        return this.get<{ event: EventInfo }>("/api/event").then((result) => {
+        return this.get<{ event: EventInfo }>('/api/event').then((result) => {
             if (!result.success) {
                 return result;
             }
@@ -344,7 +344,7 @@ export class Client {
      */
     getAuthorizationHeaders(
         url: URL,
-        method: string = "GET",
+        method: string = 'GET',
         init?: HeadersInit
     ): Headers {
         const tmDate = new Date().toUTCString();
@@ -355,23 +355,28 @@ export class Client {
             `token:${this.bearerToken?.access_token}`,
             `host:${url.host}`,
             `x-tm-date:${tmDate}`,
-        ].join("\n");
+        ].join('\n');
 
-        stringToSign += "\n";
+        stringToSign += '\n';
 
         const enc = new TextEncoder();
-        const signature =
-            bytesToHex(hmac(sha256, enc.encode(this.connectionArgs.clientAPIKey), enc.encode(stringToSign)));
+        const signature = bytesToHex(
+            hmac(
+                sha256,
+                enc.encode(this.connectionArgs.clientAPIKey),
+                enc.encode(stringToSign)
+            )
+        );
 
         const headers = new Headers(init);
 
         headers.append(
-            "Authorization",
+            'Authorization',
             `Bearer ${this.bearerToken?.access_token}`
         );
-        headers.append("x-tm-date", tmDate);
-        headers.append("x-tm-signature", signature);
-        headers.append("Host", url.host);
+        headers.append('x-tm-date', tmDate);
+        headers.append('x-tm-signature', signature);
+        headers.append('Host', url.host);
 
         return headers;
     }
@@ -385,7 +390,7 @@ export class Client {
         if (!result.success) {
             return {
                 success: false,
-                origin: "bearer",
+                origin: 'bearer',
                 error: result.error,
             };
         }
@@ -394,7 +399,7 @@ export class Client {
         if (!divisionResult.success) {
             return {
                 success: false,
-                origin: "connection",
+                origin: 'connection',
                 error: divisionResult.error,
                 error_details: divisionResult.error_details,
             };
@@ -404,7 +409,7 @@ export class Client {
         if (!fieldsetResult.success) {
             return {
                 success: false,
-                origin: "connection",
+                origin: 'connection',
                 error: fieldsetResult.error,
                 error_details: fieldsetResult.error_details,
             };
@@ -435,24 +440,24 @@ export class Client {
         const url = new URL(path, this.connectionArgs.address);
 
         const requestHeaders = {
-            "Content-Type": "application/json",
+            'Content-Type': 'application/json',
         };
 
         try {
             const headers = this.getAuthorizationHeaders(
                 url,
-                "GET",
+                'GET',
                 requestHeaders
             );
 
             const lastModified =
                 this.endpointCache[url.toString()]?.lastModified ?? undefined;
             if (lastModified) {
-                headers.append("If-Modified-Since", lastModified);
+                headers.append('If-Modified-Since', lastModified);
             }
 
             const response = await this.fetch(url, {
-                method: "GET",
+                method: 'GET',
                 headers,
             });
 
@@ -490,10 +495,10 @@ export class Client {
 
             const data = (await response.json()) as T;
 
-            if (response.headers.get("Last-Modified")) {
+            if (response.headers.get('Last-Modified')) {
                 this.endpointCache[url.toString()] = {
                     data,
-                    lastModified: response.headers.get("Last-Modified") ?? "",
+                    lastModified: response.headers.get('Last-Modified') ?? '',
                 };
             }
 

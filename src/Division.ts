@@ -1,7 +1,7 @@
-import { APIResult, Client } from "./Client.js";
-import { Team } from "./Team.js";
-import { Match, MatchRound } from "./Match.js";
-import { Ranking } from "./Ranking.js";
+import { APIResult, Client } from './Client.js';
+import { Team } from './Team.js';
+import { Match, MatchRound } from './Match.js';
+import { Ranking } from './Ranking.js';
 
 export type DivisionData = {
     id: number;
