@@ -1,4 +1,4 @@
-import { Client, FieldsetEvent } from "@jerrylum/vex-tm-client";
+import { Client, FieldsetEvent } from "@willstonge/vex-tm-client";
 import authorization from "./credentials.json" with { type: "json" };
 
 (async function () {

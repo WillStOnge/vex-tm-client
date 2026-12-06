@@ -13,7 +13,7 @@
   },
   "keywords": [],
   "dependencies": {
-    "@jerrylum/vex-tm-client": "file:../"
+    "@willstonge/vex-tm-client": "file:../"
   },
   "author": "",
   "license": "ISC"

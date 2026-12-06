@@ -4,16 +4,16 @@
     "license": "MIT",
     "main": "out/main.js",
     "type": "module",
-    "name": "@jerrylum/vex-tm-client",
+    "name": "@willstonge/vex-tm-client",
     "publishConfig": {
         "access": "public"
     },
     "scripts": {
-        "prepare": "npm run build",
-        "build": "rimraf out && tsc && tsc -d"
+        "build": "rimraf out && tsc && tsc -d",
+        "test": ""
     },
     "typings": "out/main.d.ts",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "devDependencies": {
         "@types/node": "^24.0.13",
         "@types/ws": "^8.18.1",

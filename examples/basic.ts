@@ -1,4 +1,4 @@
-import { Client, MatchRound } from "@jerrylum/vex-tm-client";
+import { Client, MatchRound } from "@willstonge/vex-tm-client";
 import authorization from "./credentials.json" with { type: "json" };
 
 (async function () {

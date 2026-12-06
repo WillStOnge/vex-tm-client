@@ -1,6 +1,6 @@
 import {
     Client,
-} from "@jerrylum/vex-tm-client";
+} from "@willstonge/vex-tm-client";
 import authorization from "./credentials.json" with { type: "json" };
 
 (async function () {
