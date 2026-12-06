@@ -1,37 +1,39 @@
 # Tournament Manager API
 
-Community-maintained continuation of the original `vex-tm-client` package, published as `@jerrylum/vex-tm-client`.
+Community-maintained continuation of the original `vex-tm-client` package, published as `@willstonge/vex-tm-client`.
 
 ```bash
-npm install @jerrylum/vex-tm-client
+npm install @willstonge/vex-tm-client
+deno install @willstonge/vex-tm-client
+bun install @willstonge/vex-tm-client
 ```
 
 ## Migrating from `vex-tm-client`
 
-The original `vex-tm-client` package is no longer maintained and its source repository was removed. This package continues from the last published release of the original package (**1.5.3**). The first release under the `@jerrylum` scope is **1.6.0** (same code and API as 1.5.3).
+The original `vex-tm-client` package is no longer maintained and its source repository was removed. This package continues from the last published release of the original package (**1.5.3**). The first release under the `@willstonge` scope is **1.7.0** (same code and API as 1.5.3).
 
 1. **Replace the dependency** in your `package.json`:
 
    ```diff
    - "vex-tm-client": "^1.5.3"
-   + "@jerrylum/vex-tm-client": "^1.6.0"
+   + "@willstonge/vex-tm-client": "^1.7.0"
    ```
 
 2. **Reinstall**:
 
    ```bash
    npm uninstall vex-tm-client
-   npm install @jerrylum/vex-tm-client
+   npm install @willstonge/vex-tm-client
    ```
 
 3. **Update imports** everywhere you use the library:
 
    ```diff
    - import { Client } from "vex-tm-client";
-   + import { Client } from "@jerrylum/vex-tm-client";
+   + import { Client } from "@willstonge/vex-tm-client";
    ```
 
-   A project-wide find-and-replace from `"vex-tm-client"` to `"@jerrylum/vex-tm-client"` is usually enough.
+   A project-wide find-and-replace from `"vex-tm-client"` to `"@willstonge/vex-tm-client"` is usually enough.
 
 4. **If you were on 1.4.x or older**, also note these breaking changes already present in 1.5.x:
    - The package is **ESM-only** (`"type": "module"`). Use `import` syntax, or set `"type": "module"` in your own `package.json`.
@@ -64,7 +66,7 @@ Developers need to obtain credentials from DWAB to create integrations.
 See `examples/basic.ts` for an example of basic functionality.
 
 ```javascript
-import { Client, FieldsetQueueSkillsType, MatchRound } from "@jerrylum/vex-tm-client";
+import { Client, FieldsetQueueSkillsType, MatchRound } from "@willstonge/vex-tm-client";
 import authorization from "./credentials.json";
 
 const client = new Client({
@@ -168,20 +170,10 @@ process.on("exit", () => {
 
 ## Use In the Browser
 
-This library is primarily designed for use in Node.js. However, it is possible to run in the browser
-if you polyfill the following Node libraries:
-
-```
-events
-crypto
-```
-
-Polyfill Tools:
-
-- Vite: https://www.npmjs.com/package/vite-plugin-node-polyfills
+This library is primarily designed for use in Node.js. However, it is designed to work in the browser using alternative libraries.
 
 ## Disclaimer
 
-This library is not developed or supported by DWAB, the REC Foundation, or VEX Robotics. Developers
+This library is not developed or supported by DWAB, the GLobal Robotics & Science Foundation, or VEX Robotics. Developers
 are responsible for adhering to the Tournament Manager API Usage Agreement when developing integrations
 using this library.
