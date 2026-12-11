@@ -5,3 +5,5 @@ export * from './Team.js';
 export * from './Match.js';
 export * from './Ranking.js';
 export * from './utils/TMErrors.js';
+export * from './utils/TMSocket.js';
+export * from './utils/TypedEmitter.js';
