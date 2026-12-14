@@ -1,8 +1,8 @@
 import type { APIResult, Client } from './Client.js';
 import { TMErrors } from './utils/TMErrors.js';
 import { MatchTuple } from './Match.js';
-import { TypedEmitter } from './utils/TypedEmitter.js';
 import { defaultSocketFactory, TMSocket } from './utils/TMSocket.js';
+import { EventEmitter } from 'eventemitter3';
 
 export type Field = {
     id: number;
@@ -135,21 +135,21 @@ export enum FieldsetQueueState {
 
 export type FieldsetMatch =
     | {
-          type: FieldsetActiveMatchType.None;
-      }
+        type: FieldsetActiveMatchType.None;
+    }
     | {
-          type: FieldsetActiveMatchType.Timeout;
-          state: FieldsetQueueState;
-          fieldID: number;
-          active: boolean;
-      }
+        type: FieldsetActiveMatchType.Timeout;
+        state: FieldsetQueueState;
+        fieldID: number;
+        active: boolean;
+    }
     | {
-          type: FieldsetActiveMatchType.Match;
-          state: FieldsetQueueState;
-          match: MatchTuple;
-          fieldID: number;
-          active: boolean;
-      };
+        type: FieldsetActiveMatchType.Match;
+        state: FieldsetQueueState;
+        match: MatchTuple;
+        fieldID: number;
+        active: boolean;
+    };
 
 export type FieldsetState = {
     match: FieldsetMatch;
@@ -165,9 +165,8 @@ export type FieldsetEvents = {
 };
 
 export class Fieldset
-    extends TypedEmitter<FieldsetEvents>
-    implements FieldsetData
-{
+    extends EventEmitter<FieldsetEvents>
+    implements FieldsetData {
     id: number;
     name: string;
     client: Client;
